@@ -67,6 +67,7 @@ bank_versions = [
     169, #0xA9 Wwise 2025.1.1-B (none known)
     171, #0xAB Wwise 2025.1.2-B (none known)
     172, #0xAC Wwise 2025.1.3   (none known)
+    176, #0xB0 Wwise 2026.1.4   (none known)
 ]
 
 # no txtp support, even if forced

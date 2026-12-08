@@ -2231,7 +2231,8 @@ def CAkMusicTrack__SetSwitchParams(obj, cls):
 
 #048>=
 def CAkMusicTrack__SetInitialValues(obj, cls):
-    #CAkMusicTrack::SetInitialValues
+    #CAkMusicTrack::SetInitialValues #<=172
+    #CAkTrack::SetInitialValues
     obj = obj.node('MusicTrackInitialValues')
 
     if cls.version <= 89:
@@ -2316,7 +2317,10 @@ def CAkMusicTrack__SetInitialValues(obj, cls):
             CAkMusicTrack__SetSwitchParams(obj, cls)
             CAkMusicTrack__SetTransParams(obj, cls)
 
-    obj.s32('iLookAheadTime')
+    if cls.version <= 172:
+        obj.s32('iLookAheadTime')
+    else:
+        pass
 
     if cls.version <= 26:
         obj.u32('numPlaylistItem')
@@ -3800,12 +3804,22 @@ def CAkBankMgr__LoadMediaIndex(obj):
     #CAkBankMgr::LoadMediaIndex
     obj.set_name('MediaIndex')
     chunk_size = obj.lastval
+    version = get_version(obj)
 
-    uNumMedias = chunk_size // 0x0c
+    if version <= 172:
+        entry_size = 0x0c
+    else:
+        entry_size = 0x10
+
+    uNumMedias = chunk_size // entry_size
     for elem in obj.list('pLoadedMedia', 'MediaHeader', uNumMedias):
         elem.sid('id').fnv(wdefs.fnv_no)
         elem.U32('uOffset')
         elem.U32('uSize')
+        if version <= 172:
+            pass
+        else:
+            elem.U32('uExpectedBytes')
     return
 
 

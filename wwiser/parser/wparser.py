@@ -635,8 +635,9 @@ def SetInitialRTPC_CAkParameterNodeBase_(obj, cls, modulator=False):
             elem.U8x('rtpcType').fmt(wdefs.AkRtpcType)
             elem.U8x('rtpcAccum').fmt(wdefs.AkRtpcAccum)
         else:
-            elem.U8x('_rtpcType').fmt(wdefs.AkRtpcType) #gap0[0] in 154>=
-            elem.U8x('_rtpcAccum').fmt(wdefs.AkRtpcAccum) #gap0[1] in 154>=
+            # seemingly not used in code, but editor seems to allow X-Axis of various types
+            elem.U8x('rtpcType').fmt(wdefs.AkRtpcType) #gap0[0] in 154>=
+            elem.U8x('rtpcAccum').fmt(wdefs.AkRtpcAccum) #gap0[1] in 154>=
 
         if   cls.version <= 89:
             elem.U32('ParamID').fmt(wdefs.AkRTPC_ParameterID)
@@ -658,7 +659,7 @@ def SetInitialRTPC_CAkParameterNodeBase_(obj, cls, modulator=False):
             elem.U8x('eScaling').fmt(wdefs.AkCurveScaling)
             elem.u16('ulSize')
         else:
-            elem.U8x('_eScaling').fmt(wdefs.AkCurveScaling) #gap0[5] in 154>=
+            elem.U8x('eScaling').fmt(wdefs.AkCurveScaling) #gap0[5] in 154>=
             elem.u16('ulSize')
         parse_rtpc_graph(elem) #indirectly in _vptr$CAkIndexable + 63
     return

@@ -1969,7 +1969,9 @@ AkRTPC_ParameterID_135 = wfmt.FormatterLUT({
   0x3E: "Unknown/Custom?", #AC Valhalla (found near "DB" scaling, some volume?)
   0x3F: "Unknown/Custom?", #AC Valhalla
 })
-#AkRTPC_ParameterID_150 = AkPropID_150 #not defined? same as a regular prop? internally AkRtpcPropID
+#150>=: list not in .h, instead AkRtpcPropID is casted to AkPropID in some methods (here handled in setup()).
+# Some code still validates max paramID < 0x40 tho.
+#AkRTPC_ParameterID_150 = AkRtpcPropID
 AkRTPC_ParameterID = None
 
 #118>=
@@ -2313,26 +2315,6 @@ def setup(version):
     else:
         AkRtpcType = AkRtpcType_144
 
-    global AkRTPC_ParameterID
-    if   version <= 45:
-        AkRTPC_ParameterID = AkRTPC_ParameterID_045
-    elif version <= 53:
-        AkRTPC_ParameterID = AkRTPC_ParameterID_053
-    elif version <= 65:
-        AkRTPC_ParameterID = AkRTPC_ParameterID_065
-    elif version <= 72:
-        AkRTPC_ParameterID = AkRTPC_ParameterID_072
-    elif version <= 89:
-        AkRTPC_ParameterID = AkRTPC_ParameterID_088
-    elif version <= 113:
-        AkRTPC_ParameterID = AkRTPC_ParameterID_113
-    elif version <= 118:
-        AkRTPC_ParameterID = AkRTPC_ParameterID_118
-    elif version <= 134:
-        AkRTPC_ParameterID = AkRTPC_ParameterID_134
-    else:
-        AkRTPC_ParameterID = AkRTPC_ParameterID_135
-
     global AkModulatorPropID
     if  version <= 145:
         AkModulatorPropID = AkModulatorPropID_112
@@ -2376,6 +2358,28 @@ def setup(version):
         AkPropID = AkPropID_154
     else:
         AkPropID = AkPropID_168
+
+    global AkRTPC_ParameterID
+    if   version <= 45:
+        AkRTPC_ParameterID = AkRTPC_ParameterID_045
+    elif version <= 53:
+        AkRTPC_ParameterID = AkRTPC_ParameterID_053
+    elif version <= 65:
+        AkRTPC_ParameterID = AkRTPC_ParameterID_065
+    elif version <= 72:
+        AkRTPC_ParameterID = AkRTPC_ParameterID_072
+    elif version <= 89:
+        AkRTPC_ParameterID = AkRTPC_ParameterID_088
+    elif version <= 113:
+        AkRTPC_ParameterID = AkRTPC_ParameterID_113
+    elif version <= 118:
+        AkRTPC_ParameterID = AkRTPC_ParameterID_118
+    elif version <= 134:
+        AkRTPC_ParameterID = AkRTPC_ParameterID_134
+    elif version <= 135:
+        AkRTPC_ParameterID = AkRTPC_ParameterID_135
+    else:
+        AkRTPC_ParameterID = AkPropID
 
     global AkBank__AKBKHircType
     if version <= 126:

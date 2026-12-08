@@ -617,6 +617,8 @@ def SetInitialRTPC_CAkParameterNodeBase_(obj, cls, modulator=False):
         obj.u16('uNumCurves')
 
     for elem in obj.list('pRTPCMgr', 'RTPC', obj.lastval):
+        #AkRtpcCurveParams (~150?)
+
         if   cls.version <= 36: #36=UFC
             parse_plugin(elem, 'FXID')
         elif cls.version <= 48: #44=AC2
@@ -629,9 +631,12 @@ def SetInitialRTPC_CAkParameterNodeBase_(obj, cls, modulator=False):
 
         if   cls.version <= 89:
             pass
+        elif cls.version <= 150:
+            elem.U8x('rtpcType').fmt(wdefs.AkRtpcType)
+            elem.U8x('rtpcAccum').fmt(wdefs.AkRtpcAccum)
         else:
-            elem.U8x('rtpcType').fmt(wdefs.AkRtpcType) #gap0 in later versions
-            elem.U8x('rtpcAccum').fmt(wdefs.AkRtpcAccum) #gap0 in later versions
+            elem.U8x('_rtpcType').fmt(wdefs.AkRtpcType) #gap0[0] in 154>=
+            elem.U8x('_rtpcAccum').fmt(wdefs.AkRtpcAccum) #gap0[1] in 154>=
 
         if   cls.version <= 89:
             elem.U32('ParamID').fmt(wdefs.AkRTPC_ParameterID)
@@ -649,8 +654,11 @@ def SetInitialRTPC_CAkParameterNodeBase_(obj, cls, modulator=False):
         if cls.version <= 36: #36=UFC
             elem.U32('eScaling').fmt(wdefs.AkCurveScaling)
             elem.u32('ulSize')
-        else: #44=AC2
-            elem.U8x('eScaling').fmt(wdefs.AkCurveScaling) #gap0 in later versions
+        elif cls.version <= 150: #44=AC2
+            elem.U8x('eScaling').fmt(wdefs.AkCurveScaling)
+            elem.u16('ulSize')
+        else:
+            elem.U8x('_eScaling').fmt(wdefs.AkCurveScaling) #gap0[5] in 154>=
             elem.u16('ulSize')
         parse_rtpc_graph(elem) #indirectly in _vptr$CAkIndexable + 63
     return

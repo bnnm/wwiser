@@ -980,6 +980,7 @@ AkPropID_154 = wfmt.FormatterLUT({
   0x4B: "AttenuationID",
   #0x4C: "NUM",
 })
+#>=160 too?
 AkPropID_168 = wfmt.FormatterLUT({
   #0x0: "FirstRtpc",
   0x00: "Volume",
@@ -2357,7 +2358,7 @@ def setup(version):
         AkPropID = AkPropID_150
     elif version <= 154:
         AkPropID = AkPropID_154
-    else:
+    else: #>=160
         AkPropID = AkPropID_168
 
     global AkRTPC_ParameterID
@@ -2377,9 +2378,9 @@ def setup(version):
         AkRTPC_ParameterID = AkRTPC_ParameterID_118
     elif version <= 134:
         AkRTPC_ParameterID = AkRTPC_ParameterID_134
-    elif version <= 135:
+    elif version <= 145: #last version befor using AkPropID
         AkRTPC_ParameterID = AkRTPC_ParameterID_135
-    else:
+    else: #>=150
         AkRTPC_ParameterID = AkPropID
 
     global AkBank__AKBKHircType
